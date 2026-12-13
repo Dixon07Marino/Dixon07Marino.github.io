@@ -24,6 +24,16 @@
   margin-top: var(--space-6);
 }
 
+.module__subheading {
+  margin-bottom: var(--space-3);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: var(--tracking-mono);
+  text-transform: lowercase;
+}
+
 .languages {
   max-width: 24rem;
   margin-top: var(--space-6);
@@ -80,7 +90,33 @@
 .links {
   display: grid;
   gap: var(--space-4);
-  max-width: 32rem;
+}
+
+.card--link {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+
+.card--link:hover {
+  border-color: var(--accent);
+}
+
+.card__arrow {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card__arrow {
+    transition: transform var(--dur-base);
+  }
+
+  .card--link:hover .card__arrow {
+    transform: translate(2px, -2px);
+  }
 }
 
 @media (min-width: 48rem) {

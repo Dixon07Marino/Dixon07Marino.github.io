@@ -135,3 +135,7 @@ a:hover {
 .skip-link:focus {
   transform: none;
 }
+
+[hidden] {
+  display: none !important;
+}

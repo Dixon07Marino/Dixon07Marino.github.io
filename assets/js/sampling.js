@@ -1,6 +1,6 @@
 import { inkDensity } from "./tone.js";
 
-const RAMP = " .':;~=+?*xX#%&$@";
+const RAMP = " .':=?naX#%B$";
 const COLUMN_GAP = 0.62;
 const ROW_GAP = 0.8;
 const MIN_ALPHA = 0.72;

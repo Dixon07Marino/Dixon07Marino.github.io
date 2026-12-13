@@ -4,10 +4,7 @@ const TONE = { lit: 0.92, range: 0.4, gamma: 1.15 };
 const SUBJECT = { from: 0.52, to: 0.4 };
 const SHADE = { from: 0.76, range: 0.4 };
 const LIGHT_RADIUS = 9;
-const SHARPEN = [
-  { radius: 2, gain: 2.2 },
-  { radius: 5, gain: 1.4 },
-];
+const SHARPEN = [{ radius: 2, gain: 1.7 }];
 const FADE = { centerY: 0.42, inner: 0.7, outer: 1.02 };
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));

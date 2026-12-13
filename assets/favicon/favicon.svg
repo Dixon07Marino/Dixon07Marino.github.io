@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
-    .seal { fill: #B5361C; }
-    .mark { stroke: #FFF8F0; }
+    .seal { fill: #175686; }
+    .mark { stroke: #F5F8FA; }
     @media (prefers-color-scheme: dark) {
-      .seal { fill: #FF7452; }
-      .mark { stroke: #1A0C08; }
+      .seal { fill: #9AC2E9; }
+      .mark { stroke: #04111C; }
     }
   </style>
   <rect class="seal" x="2" y="2" width="28" height="28" rx="7"/>
-  <path class="mark" d="M11 9.5v13h3.5a6.5 6.5 0 0 0 0-13z" fill="none" stroke-width="3" stroke-linejoin="round"/>
+  <path class="mark" d="M11.5 9.5v13h3.5a5.5 5.5 0 0 0 5.5-5.5v-2a5.5 5.5 0 0 0-5.5-5.5z" fill="none" stroke-width="3.5" stroke-linejoin="round"/>
 </svg>

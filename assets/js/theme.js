@@ -1,7 +1,7 @@
 import { t } from "./lang.js";
 
 const root = document.documentElement;
-const BACKGROUNDS = { light: "#F4EEE4", dark: "#14110F" };
+const BACKGROUNDS = { light: "#ECF1F4", dark: "#091622" };
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 
 const hasChosenTheme = () => ["light", "dark"].includes(localStorage.getItem("theme"));

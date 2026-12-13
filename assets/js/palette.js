@@ -1,7 +1,7 @@
 import { t } from "./lang.js";
 import { rank } from "./search.js";
 
-const GLYPHS = { sections: "#", actions: ">", playlists: "♪" };
+const GLYPHS = { sections: "#", actions: ">", playlists: "▶" };
 const byId = (id) => document.getElementById(id);
 
 function element(tag, className, content = "", role) {

@@ -1,40 +1,70 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Courier New, Liberation Mono and Cousine share JetBrains Mono's 0.6em advance. These overrides match its height too, so the swap moves nothing. */
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("LiberationMono"), local("Cousine"), local("Cousine-Regular");
+  font-weight: 400;
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New Bold"), local("CourierNewPS-BoldMT"), local("Liberation Mono Bold"), local("LiberationMono-Bold"), local("Cousine Bold"), local("Cousine-Bold");
+  font-weight: 700;
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
 
-  --bg: #f4eee4;
-  --surface: #fbf7f0;
-  --surface-2: #ece3d5;
-  --border: #dacdb9;
-  --text: #201a15;
-  --muted: #62574b;
-  --faint: #8e8172;
-  --accent: #b5361c;
-  --accent-hover: #962a13;
-  --accent-soft: #f3dcd1;
-  --on-accent: #fff8f0;
-  --roast: #7a4a26;
-  --header-bg: rgba(244, 238, 228, 0.94);
-  --backdrop: rgba(32, 26, 21, 0.32);
+  --bg: #ecf1f4;
+  --surface: #f6f9fb;
+  --surface-2: #e0e7ec;
+  --border: #c9d2d9;
+  --text: #121a22;
+  --muted: #485765;
+  --faint: #7a8895;
+  --accent: #175686;
+  --accent-hover: #0b4572;
+  --accent-soft: #d3e4f1;
+  --on-accent: #f5f8fa;
+  --secondary: #4e641d;
+  --portrait-ink: #175686;
+  --header-bg: rgba(236, 241, 244, 0.94);
+  --backdrop: rgba(18, 26, 34, 0.32);
 
-  --shadow-sm: 0 1px 2px rgba(58, 38, 20, 0.08);
-  --shadow-palette: 0 24px 64px -12px rgba(32, 26, 21, 0.35);
+  --shadow-sm: 0 1px 2px rgba(18, 38, 58, 0.08);
+  --shadow-palette: 0 24px 64px -12px rgba(9, 22, 34, 0.35);
 
-  --font-display: "Shippori Mincho", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
+  --font-display: var(--font-mono);
+  --font-body: var(--font-mono);
   --font-ja: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
 
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
-  --text-md: 1.125rem;
-  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
-  --text-display: clamp(2.75rem, 1.9rem + 4vw, 5rem);
-  --leading-tight: 1.1;
-  --leading-snug: 1.35;
+  --text-sm: 0.8125rem;
+  --text-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  --text-md: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  --text-display: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+  --leading-tight: 1.15;
+  --leading-snug: 1.4;
   --leading-body: 1.7;
-  --tracking-display: -0.015em;
+  --tracking-display: -0.02em;
   --tracking-mono: 0.02em;
 
   --space-1: 0.25rem;
@@ -47,7 +77,7 @@
   --space-8: 4rem;
   --space-9: 6rem;
   --container: 68rem;
-  --prose: 38rem;
+  --prose: 64ch;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --header-h: 3.5rem;
   --nav-row-h: 2.5rem;
@@ -69,26 +99,27 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #14110f;
-  --surface: #1c1815;
-  --surface-2: #241f1b;
-  --border: #362f29;
-  --text: #efe6d8;
-  --muted: #a89c8d;
-  --faint: #75695d;
-  --accent: #ff7452;
-  --accent-hover: #ff9273;
-  --accent-soft: #33201a;
-  --on-accent: #1a0c08;
-  --roast: #d8b48c;
-  --header-bg: rgba(20, 17, 15, 0.94);
-  --backdrop: rgba(0, 0, 0, 0.6);
+  --bg: #091622;
+  --surface: #0f1d29;
+  --surface-2: #182734;
+  --border: #263746;
+  --text: #e1e9ef;
+  --muted: #96a7b7;
+  --faint: #5e6e7c;
+  --accent: #9ac2e9;
+  --accent-hover: #bbd8f4;
+  --accent-soft: #1c3346;
+  --on-accent: #04111c;
+  --secondary: #bdc97d;
+  --portrait-ink: #bbd8f4;
+  --header-bg: rgba(9, 22, 34, 0.94);
+  --backdrop: rgba(2, 8, 14, 0.6);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-palette: 0 24px 64px -12px rgba(0, 0, 0, 0.75);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 75rem) {
   :root {
     --header-h: 4rem;
     --nav-row-h: 0rem;

@@ -2,7 +2,8 @@ import { samplePortrait } from "./sampling.js";
 import { INTRO_END, advance, pose, spawn } from "./motion.js";
 
 const SOURCE = "assets/img/me.webp";
-const FONT = (size) => `500 ${size}px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace`;
+const FONT_FAMILY = getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim();
+const FONT = (size) => `500 ${size}px ${FONT_FAMILY}`;
 const PUSH_RADIUS = 0.2;
 const POINTER_FOLLOW = 16;
 const IDLE_AFTER = 1.2;
@@ -43,7 +44,7 @@ export async function initPortrait(canvas) {
   let inView = true;
 
   const readInk = () => {
-    ink = getComputedStyle(root).getPropertyValue("--accent").trim();
+    ink = getComputedStyle(root).getPropertyValue("--portrait-ink").trim();
   };
 
   function build() {

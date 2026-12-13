@@ -30,9 +30,10 @@
   order: 5;
   flex-basis: 100%;
   height: var(--nav-row-h);
+  margin-left: -10px;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 75rem) {
   .site-header__inner {
     flex-wrap: nowrap;
     column-gap: var(--space-3);
@@ -46,6 +47,7 @@
   .site-nav {
     order: 0;
     flex-basis: auto;
+    align-self: stretch;
     height: auto;
     margin-left: auto;
   }
@@ -132,7 +134,7 @@
     grid-row: 1 / span 2;
     align-self: start;
     position: sticky;
-    top: calc(var(--header-h) + 2rem);
+    top: calc(var(--header-h) + var(--nav-row-h) + 2rem);
   }
 
   .module__heading {

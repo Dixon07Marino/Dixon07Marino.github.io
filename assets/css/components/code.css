@@ -14,7 +14,7 @@
 }
 
 .code-line__string {
-  color: var(--roast);
+  color: var(--secondary);
 }
 
 .code-line__punct {

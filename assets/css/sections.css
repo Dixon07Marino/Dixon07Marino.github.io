@@ -13,7 +13,7 @@
 }
 
 .hero__tagline {
-  max-width: 30ch;
+  max-width: 34ch;
   margin-top: var(--space-4);
   font-size: var(--text-lg);
 }
@@ -71,7 +71,7 @@
 }
 
 .brew__value {
-  color: var(--roast);
+  color: var(--secondary);
 }
 
 .japan__groups {
@@ -142,7 +142,7 @@
     align-self: start;
     justify-self: start;
     position: sticky;
-    top: calc(var(--header-h) + 2rem + var(--space-7));
+    top: calc(var(--header-h) + var(--nav-row-h) + 2rem + var(--space-7));
     margin-top: var(--space-7);
   }
 }

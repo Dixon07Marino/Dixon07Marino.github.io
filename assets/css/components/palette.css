@@ -41,6 +41,11 @@
   outline: none;
 }
 
+.palette__input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
 .palette__list {
   padding: 8px;
   overflow-y: auto;

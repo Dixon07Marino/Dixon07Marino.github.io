@@ -54,7 +54,7 @@ export async function initPortrait(canvas) {
     canvas.height = Math.round(height * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     size = { width, height, fontSize: fontSizeFor(width) };
-    particles = spawn(samplePortrait(pixels, size), width);
+    particles = spawn(samplePortrait(pixels, { ...size, invert: root.dataset.theme === "dark" }), width);
   }
 
   function draw() {
@@ -120,7 +120,9 @@ export async function initPortrait(canvas) {
   }).observe(canvas);
   new MutationObserver(() => {
     readInk();
+    build();
     draw();
+    wake();
   }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;

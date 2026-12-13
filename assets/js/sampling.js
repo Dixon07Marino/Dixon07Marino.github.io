@@ -30,10 +30,10 @@ function cellColor({ data, width: stride }, cols, rows) {
   };
 }
 
-export function samplePortrait(image, { width, height, fontSize }) {
+export function samplePortrait(image, { width, height, fontSize, invert }) {
   const cols = Math.floor(width / (fontSize * COLUMN_GAP));
   const rows = Math.floor(height / (fontSize * ROW_GAP));
-  const density = inkDensity(cellColor(image, cols, rows), cols, rows);
+  const density = inkDensity(cellColor(image, cols, rows), cols, rows, invert);
   const particles = [];
   density.forEach((value, cell) => {
     const level = Math.round(value * (RAMP.length - 1));

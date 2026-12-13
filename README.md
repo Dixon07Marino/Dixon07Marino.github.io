@@ -12,10 +12,11 @@ A bilingual (English and Spanish) personal site with no build step and no depend
 ├── .github/workflows/pages.yml Check, stage, deploy
 ├── scripts/check.mjs           Content and consistency check
 └── assets/
+    ├── fonts/                  JetBrains Mono 2.304 subset (woff2) and its OFL.txt
     ├── favicon/                SVG plus the two PNGs rasterized from it
     ├── img/                    Portrait webp, 640 by 800, sampled into the hero canvas
     ├── css/
-    │   ├── tokens.css          Every custom property, both themes
+    │   ├── tokens.css          Font faces, every custom property, both themes
     │   ├── base.css            Reset, type, links, focus, selection, skip link, i18n pending
     │   ├── layout.css          Container, header rows, module grid and label, footer
     │   ├── components/         One file per block: button, tag, code, header, portrait,
@@ -99,6 +100,27 @@ npm run check
 ```
 
 Errors fail the check: broken ids, missing translations, email addresses, placeholder links, missing files. Warnings do not fail it. They list every flagged draft or suggestion, every playlist without a link, and any logic file over 150 lines. The deploy runs the check first.
+
+## Font
+
+`assets/fonts/jetbrains-mono.woff2` is JetBrains Mono 2.304 from the official release, under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). It is the variable font cut to weights 400 to 700 and to Latin plus Latin Extended, without code ligatures. To rebuild it, run this from the repo root. It works in a temporary folder and copies back only the two files.
+
+```sh
+REPO=$PWD WORK=$(mktemp -d)
+python3 -m venv "$WORK/venv" && "$WORK/venv/bin/pip" install -q fonttools brotli
+cd "$WORK"
+curl -LO https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
+echo "6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf  JetBrainsMono-2.304.zip" | sha256sum -c
+unzip -q JetBrainsMono-2.304.zip -d jbm
+venv/bin/fonttools varLib.instancer "jbm/fonts/variable/JetBrainsMono[wght].ttf" wght=400:700 -o jbm-400-700.ttf
+venv/bin/pyftsubset jbm-400-700.ttf --flavor=woff2 --layout-features=ccmp,locl,mark,mkmk --output-file=jetbrains-mono.woff2 \
+  --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF,U+2190-2199,U+21E7,U+23CE,U+25B6"
+mkdir -p "$REPO/assets/fonts"
+cp jetbrains-mono.woff2 jbm/OFL.txt "$REPO/assets/fonts/"
+cd "$REPO" && rm -rf "$WORK"
+```
+
+A glyph outside that list falls back to the system monospace font. Check a new symbol against the font before using it.
 
 ## Deploy
 

@@ -37,8 +37,8 @@ export const LEARNING_NOW = [
 ];
 
 export const USING_TODAY = [
-  { name: "Python", note: { en: "ETL and data cleanup", es: "ETL y limpieza de datos" } },
-  { name: "n8n", note: { en: "Affiliation and certificate flows", es: "Flujos de afiliación y certificados" } },
+  { name: "Python", note: { en: "Scripts, automation, and data cleanup", es: "Scripts, automatización y limpieza de datos" } },
+  { name: "n8n", note: { en: "Workflow automation", es: "Automatización de flujos" } },
   {
     name: "Zendesk",
     note: { en: "Triggers, automations, webhooks, omnichannel", es: "Triggers, automatizaciones, webhooks, omnicanalidad" },
@@ -55,20 +55,20 @@ export const USING_TODAY = [
     name: "Sunshine Conversations API",
     note: { en: "Messaging automation", es: "Automatización de mensajería" },
   },
-  { name: "Angular", note: { en: "Help desk web system, frontend", es: "Frontend del sistema web de la mesa" } },
-  { name: "Spring", note: { en: "Help desk web system, backend", es: "Backend del sistema web de la mesa" } },
-  { name: "PostgreSQL", note: { en: "Database for the web system", es: "Base de datos del sistema web" } },
-  { name: "Docker", note: { en: "App and database on EC2", es: "App y base de datos en EC2" } },
-  { name: "AWS EC2", note: { en: "Runs the app and the database", es: "Corre la app y la base de datos" } },
-  { name: "AWS S3", note: { en: "Hosts the frontend", es: "Aloja el frontend" } },
-  { name: "AWS CloudFront", note: { en: "Serves the frontend", es: "Sirve el frontend" } },
+  { name: "Angular", note: { en: "Frontend", es: "Frontend" } },
+  { name: "Spring", note: { en: "Backend", es: "Backend" } },
+  { name: "PostgreSQL", note: { en: "Relational databases", es: "Bases de datos relacionales" } },
+  { name: "Docker", note: { en: "Containers", es: "Contenedores" } },
+  { name: "AWS EC2", note: { en: "Virtual servers", es: "Servidores virtuales" } },
+  { name: "AWS S3", note: { en: "File storage", es: "Almacenamiento de archivos" } },
+  { name: "AWS CloudFront", note: { en: "Content delivery", es: "Distribución de contenido" } },
   { name: "Azure DevOps", note: { en: "CI/CD pipelines", es: "Pipelines de CI/CD" } },
-  { name: "Anthropic API", note: { en: "AI bot in the web system", es: "Bot de IA en el sistema web" } },
+  { name: "Anthropic API", note: { en: "Language models from code", es: "Modelos de lenguaje desde el código" } },
   {
     name: { en: "Hexagonal architecture", es: "Arquitectura hexagonal" },
     note: {
-      en: "Ports and adapters, so the core does not depend on one CRM",
-      es: "Puertos y adaptadores, para que el núcleo no dependa de un CRM",
+      en: "Ports and adapters, so the core does not depend on outside tools",
+      es: "Puertos y adaptadores, para que el núcleo no dependa de herramientas externas",
     },
   },
 ];

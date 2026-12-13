@@ -1,0 +1,65 @@
+import { LANGUAGES, getLang, initLang, setLang, t } from "./lang.js";
+import { initTheme, nextThemeLabel, toggleTheme } from "./theme.js";
+import { renderContent } from "./content.js";
+import { copyLink, getActiveModule, getSectionEntries, initModules, jumpTo } from "./modules.js";
+import { initPalette } from "./palette.js";
+import { LINKS } from "./data/contact.js";
+
+const GITHUB = LINKS.find((link) => link.id === "github");
+
+function nextLanguage() {
+  return LANGUAGES[(LANGUAGES.indexOf(getLang()) + 1) % LANGUAGES.length];
+}
+
+function actionEntries() {
+  const active = getActiveModule();
+  const action = (id, fields) => ({ id, group: "actions", title: t(`action.${id}.title`), ...fields });
+  return [
+    action("theme", {
+      desc: nextThemeLabel(),
+      keywords: ["theme", "dark", "light", "mode", "night", "tema", "oscuro", "claro", "modo", "noche"],
+      keepOpen: true,
+      run: toggleTheme,
+    }),
+    action("language", {
+      desc: t("action.language.desc"),
+      keywords: ["language", "english", "spanish", "idioma", "inglés", "español", "lang"],
+      keepOpen: true,
+      run: () => setLang(nextLanguage()),
+    }),
+    action("github", {
+      desc: GITHUB.display,
+      keywords: ["github", "code", "repos", "profile", "código", "repositorios", "perfil"],
+      run: () => window.open(GITHUB.url, "_blank", "noopener"),
+    }),
+    action("playlists", {
+      desc: t("action.playlists.desc"),
+      keywords: ["music", "playlists", "youtube", "songs", "música", "canciones"],
+      run: () => jumpTo("music"),
+    }),
+    action("copy-link", {
+      desc: t("action.copy-link.desc", { section: active?.title ?? document.title }),
+      keywords: ["copy", "link", "share", "url", "copiar", "enlace", "compartir"],
+      run: () => copyLink(active?.id),
+    }),
+  ];
+}
+
+function playlistEntries() {
+  return [...document.querySelectorAll("#music a[data-playlist]")].map((link, index) => ({
+    id: `playlist-${index}`,
+    group: "playlists",
+    title: link.textContent,
+    desc: "YouTube Music",
+    keywords: ["music", "música", "playlist"],
+    run: () => window.open(link.href, "_blank", "noopener"),
+  }));
+}
+
+const getEntries = () => [...getSectionEntries(), ...actionEntries(), ...playlistEntries()];
+
+await initLang();
+initTheme();
+renderContent();
+initModules();
+initPalette({ getEntries });

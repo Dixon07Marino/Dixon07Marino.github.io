@@ -4,21 +4,13 @@ export const BREWING = { text: { en: "Coffee to fill in", es: "Café por escribi
 
 export const PLAYLISTS = [
   {
-    title: { en: "Playlist name", es: "Nombre de la playlist" },
-    note: { en: "One line about it", es: "Una línea sobre ella" },
-    url: null,
-    flag: "draft",
+    title: { en: "Tour", es: "Tour" },
+    note: { en: "Those are hit!", es: "Que temazos!" },
+    url: "https://music.youtube.com/playlist?list=PLfCS6gRqnn7A&si=O2wbqANRjNNHaqKd&drli=1",
   },
   {
-    title: { en: "Playlist name", es: "Nombre de la playlist" },
-    note: { en: "One line about it", es: "Una línea sobre ella" },
-    url: null,
-    flag: "draft",
-  },
-  {
-    title: { en: "Playlist name", es: "Nombre de la playlist" },
-    note: { en: "One line about it", es: "Una línea sobre ella" },
-    url: null,
-    flag: "draft",
+    title: { en: "Fred again and again", es: "Fred again and again" },
+    note: { en: "Just listen...", es: "Solo escucha..." },
+    url: "https://music.youtube.com/playlist?list=PLfqpHrPIlOdU&si=MPmEGlgvE3-l57F2&drli=1",
   },
 ];

@@ -1,0 +1,29 @@
+.portrait {
+  width: 220px;
+  max-width: 100%;
+}
+
+.portrait__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  touch-action: pan-y;
+}
+
+@media (min-width: 48rem) {
+  .portrait {
+    width: 280px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .portrait {
+    width: 400px;
+  }
+}
+
+@media (min-width: 48rem) {
+  html:not([data-js]) .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

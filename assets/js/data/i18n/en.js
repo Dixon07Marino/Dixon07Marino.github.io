@@ -38,6 +38,7 @@ export default {
   "hero.tagline": "I build automations and web tools for Linktic's help desk.",
   "hero.search": "Search the site",
   "hero.experience": "See my experience",
+  "hero.portrait-label": "Portrait of Dixon Marino",
   "module.about.title": "About",
   "module.about.desc": "Who I am and how I got into software.",
   "module.experience.title": "Experience",

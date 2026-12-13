@@ -13,12 +13,12 @@ A bilingual (English and Spanish) portfolio with no build step and no dependenci
 ├── scripts/check.mjs           Content and consistency check
 └── assets/
     ├── favicon/                SVG plus the two PNGs rasterized from it
-    ├── img/                    Portrait, 640 by 800, the source the canvas samples
+    ├── img/                    Portrait webp, 640 by 800, sampled into the hero canvas
     ├── css/
     │   ├── tokens.css          Every custom property, both themes
     │   ├── base.css            Reset, type, links, focus, selection, skip link, i18n pending
     │   ├── layout.css          Container, header rows, module grid and label, footer
-    │   ├── components/         One file per block: button, tag, code, header,
+    │   ├── components/         One file per block: button, tag, code, header, portrait,
     │   │                       timeline, log, list, card, palette, toast
     │   └── sections.css        Per-module layout: hero, about, stack, music, japan, contact
     └── js/
@@ -29,6 +29,9 @@ A bilingual (English and Spanish) portfolio with no build step and no dependenci
         ├── content.js          Renders data files into templates
         ├── palette.js          Dialog, keyboard, rendering
         ├── search.js           normalize() and rank(), pure
+        ├── sampling.js         samplePortrait(): image pixels to ink-density characters, pure
+        ├── motion.js           Particle intro, spring and pointer repulsion, no DOM
+        ├── portrait.js         Hero canvas: draws, sizes, themes, sleeps when settled
         ├── toast.js            showToast()
         └── data/               Content that changes often, plus i18n/en.js and es.js
 ```

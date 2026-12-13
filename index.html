@@ -50,6 +50,7 @@
     }
   </script>
   <link rel="modulepreload" href="assets/js/lang.js">
+  <link rel="preload" as="image" href="assets/img/me.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap">
@@ -60,6 +61,7 @@
   <link rel="stylesheet" href="assets/css/components/tag.css">
   <link rel="stylesheet" href="assets/css/components/code.css">
   <link rel="stylesheet" href="assets/css/components/header.css">
+  <link rel="stylesheet" href="assets/css/components/portrait.css">
   <link rel="stylesheet" href="assets/css/components/timeline.css">
   <link rel="stylesheet" href="assets/css/components/log.css">
   <link rel="stylesheet" href="assets/css/components/list.css">
@@ -115,6 +117,10 @@
             <a class="button button--ghost" href="#experience" data-i18n="hero.experience">See my experience</a>
           </div>
         </div>
+        <figure class="portrait" data-requires-js>
+          <canvas id="portrait" class="portrait__canvas" width="400" height="500" role="img"
+            aria-label="Portrait of Dixon Marino" data-i18n-attr="aria-label:hero.portrait-label"></canvas>
+        </figure>
       </div>
     </section>
 

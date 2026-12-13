@@ -3,6 +3,7 @@ import { initTheme, nextThemeLabel, toggleTheme } from "./theme.js";
 import { renderContent } from "./content.js";
 import { copyLink, getActiveModule, getSectionEntries, initModules, jumpTo } from "./modules.js";
 import { initPalette } from "./palette.js";
+import { initPortrait } from "./portrait.js";
 import { LINKS } from "./data/contact.js";
 
 const GITHUB = LINKS.find((link) => link.id === "github");
@@ -63,5 +64,6 @@ initTheme();
 renderContent();
 initModules();
 initPalette({ getEntries });
+initPortrait(document.getElementById("portrait"));
 // Smooth scrolling waits for boot, so a shared link with a #hash lands on its section instead of animating past it.
 document.documentElement.dataset.ready = "";

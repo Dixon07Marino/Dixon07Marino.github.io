@@ -2,14 +2,14 @@ import { samplePortrait } from "./sampling.js";
 import { INTRO_END, advance, pose, spawn } from "./motion.js";
 
 const SOURCE = "assets/img/me.webp";
-const FONT = (size) => `${size}px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace`;
+const FONT = (size) => `500 ${size}px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace`;
 const PUSH_RADIUS = 0.2;
 const POINTER_FOLLOW = 16;
 const IDLE_AFTER = 1.2;
 const MAX_STEP = 1 / 30;
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
-const fontSizeFor = (width) => Math.min(9, Math.max(6, width / 52));
+const fontSizeFor = (width) => Math.min(5, Math.max(3.2, width / 95));
 
 async function loadPixels() {
   const image = new Image();

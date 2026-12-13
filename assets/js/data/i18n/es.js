@@ -38,7 +38,6 @@ export default {
   "hero.tagline": "Desarrollo automatizaciones y herramientas web para la mesa de ayuda de Linktic.",
   "hero.search": "Buscar en el sitio",
   "hero.experience": "Ver mi experiencia",
-  "hero.photo-alt": "Retrato de Dixon Marino",
   "module.about.title": "Sobre mí",
   "module.about.desc": "Quién soy y cómo llegué al software.",
   "module.experience.title": "Experiencia",

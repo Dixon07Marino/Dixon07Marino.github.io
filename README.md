@@ -13,12 +13,12 @@ A bilingual (English and Spanish) portfolio with no build step and no dependenci
 ├── scripts/check.mjs           Content and consistency check
 └── assets/
     ├── favicon/                SVG plus the two PNGs rasterized from it
-    ├── img/                    Portrait as webp and jpg, 640 by 800
+    ├── img/                    Portrait, 640 by 800, the source the canvas samples
     ├── css/
     │   ├── tokens.css          Every custom property, both themes
     │   ├── base.css            Reset, type, links, focus, selection, skip link, i18n pending
     │   ├── layout.css          Container, header rows, module grid and label, footer
-    │   ├── components/         One file per block: button, tag, code, header, photo,
+    │   ├── components/         One file per block: button, tag, code, header,
     │   │                       timeline, log, list, card, palette, toast
     │   └── sections.css        Per-module layout: hero, about, stack, music, japan, contact
     └── js/

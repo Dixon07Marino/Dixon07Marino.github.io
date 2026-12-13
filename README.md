@@ -1,6 +1,6 @@
 # Dixon Marino
 
-A bilingual (English and Spanish) portfolio with no build step and no dependencies. Live at `https://<user>.github.io/<repo>/` once Pages is on.
+A bilingual (English and Spanish) personal site with no build step and no dependencies. Live at `https://dixon07marino.github.io/`.
 
 ## Structure
 
@@ -50,17 +50,19 @@ Then open `http://localhost:8000`. Add `?lang=es` to see Spanish.
 
 | Content | File | Changes |
 | --- | --- | --- |
-| Header, hero, About prose and languages, all of Experience, every module heading and intro, the Projects empty state, footer, palette markup | `index.html` (English) plus `en.js` and `es.js` | Rarely |
+| Header, hero, About prose and languages, the Work timeline, every module heading and intro, the Lab empty state, footer, palette markup | `index.html` (English) plus `en.js` and `es.js` | Rarely |
 | Strings that exist only in JavaScript: palette labels, toasts, theme labels, flags, date words | `en.js` and `es.js` | Rarely |
 | Top goals, learning now, using today | `data/stack.js` | Often |
 | Learning journal | `data/learning.js` | Often |
-| Projects | `data/projects.js` | Often |
+| Lab projects | `data/projects.js` | Often |
 | Playlists and the "now brewing" line | `data/music.js` | Often |
 | Japan and anime lists | `data/japan.js` | Often |
 | Links (GitHub) | `data/contact.js` | Rarely |
 | Module id, keywords, order | `section[data-module]` in `index.html` | When a module is added |
 
 Each data file starts with a comment that shows one example item. A translatable field is an `{ en, es }` pair. A name that reads the same in every language is a plain string. A placeholder link is `null`, never `"#"`.
+
+Keep employer-internal details off the site. That means no internal product or client names, no internal numbers or metrics, and no details of internal processes or budgets. Naming the employer and public tools is fine.
 
 ## Add a module
 

@@ -67,12 +67,20 @@ function renderNav() {
   document.getElementById("site-nav").replaceChildren(...links);
 }
 
+// Scrolls only the nav strip. scrollIntoView would also cancel a page scroll that is still running.
+function revealInNav(link) {
+  const nav = link.parentElement.getBoundingClientRect();
+  const box = link.getBoundingClientRect();
+  if (box.left < nav.left) link.parentElement.scrollLeft -= nav.left - box.left;
+  else if (box.right > nav.right) link.parentElement.scrollLeft += box.right - nav.right;
+}
+
 function setActive(id) {
   activeId = id;
   for (const link of document.getElementById("site-nav").children) {
     if (link.dataset.moduleId === id) {
       link.setAttribute("aria-current", "true");
-      link.scrollIntoView({ inline: "nearest", block: "nearest" });
+      revealInNav(link);
     } else {
       link.removeAttribute("aria-current");
     }

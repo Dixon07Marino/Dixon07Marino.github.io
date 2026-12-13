@@ -23,6 +23,10 @@ html:not([data-js]) [data-requires-js] {
   display: none !important;
 }
 
+main {
+  counter-reset: module;
+}
+
 body {
   margin: 0;
   background: var(--bg);

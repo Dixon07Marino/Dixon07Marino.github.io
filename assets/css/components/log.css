@@ -31,7 +31,7 @@
 @media (min-width: 48rem) {
   .log__entry {
     grid-template-columns: 7rem 8rem minmax(0, 1fr);
-    gap: var(--space-4);
+    gap: var(--space-1) var(--space-4);
   }
 
   .log__title,

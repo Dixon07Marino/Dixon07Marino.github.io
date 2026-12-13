@@ -140,10 +140,11 @@
 @media (min-width: 64rem) {
   .site-nav {
     gap: 0;
-    mask-image: none;
   }
+}
 
-  .site-nav a {
-    padding-inline: 8px;
+@media (min-width: 75rem) {
+  .site-nav {
+    mask-image: none;
   }
 }

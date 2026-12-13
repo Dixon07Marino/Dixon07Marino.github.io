@@ -155,13 +155,13 @@
   }
 
   @starting-style {
-    .palette[open] {
-      opacity: 0;
-      transform: translateY(-6px) scale(0.98);
-    }
-
+    .palette[open],
     .palette[open]::backdrop {
       opacity: 0;
+    }
+
+    .palette[open] {
+      transform: translateY(-6px) scale(0.98);
     }
   }
 }

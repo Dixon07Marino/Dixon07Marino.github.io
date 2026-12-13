@@ -4,10 +4,6 @@
   padding-inline: var(--gutter);
 }
 
-main {
-  counter-reset: module;
-}
-
 .site-header__inner {
   display: flex;
   flex-wrap: wrap;
@@ -40,6 +36,7 @@ main {
   .site-header__inner {
     flex-wrap: nowrap;
     column-gap: var(--space-3);
+    max-width: calc(var(--container) + 8rem);
   }
 
   .brand {
@@ -49,6 +46,7 @@ main {
   .site-nav {
     order: 0;
     flex-basis: auto;
+    height: auto;
     margin-left: auto;
   }
 }

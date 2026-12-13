@@ -2,8 +2,9 @@
   padding-block: var(--space-7) var(--space-8);
 }
 
-.hero .photo {
-  margin-top: var(--space-7);
+.hero__inner {
+  display: grid;
+  row-gap: var(--space-7);
 }
 
 .hero h1 {
@@ -89,6 +90,7 @@
 
 .links {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
@@ -99,14 +101,11 @@
   font-family: var(--font-mono);
   font-size: var(--text-lg);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .card--link:hover {
   border-color: var(--accent);
-}
-
-.card__arrow {
-  display: inline-block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -121,14 +120,9 @@
 
 @media (min-width: 48rem) {
   .hero__inner {
-    display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: var(--space-8);
     align-items: center;
-  }
-
-  .hero .photo {
-    margin-top: 0;
   }
 
   .japan__groups {
@@ -144,7 +138,10 @@
   .japan__mark {
     display: block;
     grid-column: 1;
-    grid-row: 2;
-    margin-top: var(--space-5);
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    margin-top: var(--space-7);
   }
 }

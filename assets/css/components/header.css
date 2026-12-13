@@ -33,20 +33,13 @@
   flex: none;
   width: 28px;
   height: 28px;
+  fill: var(--accent);
+  stroke: var(--on-accent);
 }
 
 .seal--small {
   width: 20px;
   height: 20px;
-}
-
-.seal__plate {
-  fill: var(--accent);
-}
-
-.seal__mark {
-  fill: none;
-  stroke: var(--on-accent);
 }
 
 .site-nav {

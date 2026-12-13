@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-langs="en es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dixon Marino</title>
+  <meta name="description" content="Dixon Marino builds automations and web tools. Experience, stack, learning journal, and music.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4EEE4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14110F" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <script>
+    try {
+      const root = document.documentElement;
+      const langs = root.dataset.langs.split(" ");
+      const storedTheme = localStorage.getItem("theme");
+      const hasChosenTheme = storedTheme === "light" || storedTheme === "dark";
+      const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = hasChosenTheme ? storedTheme : prefersDark ? "dark" : "light";
+
+      root.dataset.js = "";
+      root.dataset.theme = theme;
+      if (hasChosenTheme) {
+        document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+          meta.content = theme === "dark" ? "#14110F" : "#F4EEE4";
+        });
+      }
+
+      const candidates = [
+        new URLSearchParams(location.search).get("lang"),
+        localStorage.getItem("lang"),
+        ...navigator.languages.map((tag) => tag.split("-")[0].toLowerCase()),
+      ];
+      const lang = candidates.find((code) => langs.includes(code)) ?? langs[0];
+      root.lang = lang;
+
+      if (lang !== langs[0]) {
+        root.dataset.i18nPending = "";
+        const preload = document.createElement("link");
+        preload.rel = "modulepreload";
+        preload.href = `assets/js/data/i18n/${lang}.js`;
+        document.head.append(preload);
+        setTimeout(() => root.removeAttribute("data-i18n-pending"), 1500);
+      }
+    } catch {
+      document.documentElement.removeAttribute("data-i18n-pending");
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <link rel="modulepreload" href="assets/js/lang.js">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/tag.css">
+  <link rel="stylesheet" href="assets/css/components/code.css">
+  <link rel="stylesheet" href="assets/css/components/header.css">
+  <link rel="stylesheet" href="assets/css/components/photo.css">
+  <link rel="stylesheet" href="assets/css/components/timeline.css">
+  <link rel="stylesheet" href="assets/css/components/log.css">
+  <link rel="stylesheet" href="assets/css/components/list.css">
+  <link rel="stylesheet" href="assets/css/components/card.css">
+  <link rel="stylesheet" href="assets/css/components/palette.css">
+  <link rel="stylesheet" href="assets/css/components/toast.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <svg hidden>
+    <symbol id="seal" viewBox="0 0 32 32">
+      <rect x="2" y="2" width="28" height="28" rx="7" stroke="none"/>
+      <path d="M11 9.5v13h3.5a6.5 6.5 0 0 0 0-13z" fill="none" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip.link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#main">
+        <svg class="seal" aria-hidden="true"><use href="#seal"/></svg>
+        <span class="brand__name">Dixon Marino</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.label"></nav>
+      <button class="button button--ghost button--small" id="header-search" type="button" data-requires-js
+        aria-haspopup="dialog" aria-controls="palette" aria-keyshortcuts="/ Control+K"
+        aria-label="Search the site. Shortcut: slash." data-i18n-attr="aria-label:header.search-label">
+        <span class="header-search__label" data-i18n="header.search">Search</span> <kbd>/</kbd>
+      </button>
+      <div class="controls">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:header.lang-label" data-requires-js></div>
+        <button class="theme-toggle" id="theme-toggle" type="button" data-requires-js aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="prompt caret" aria-hidden="true"><span>~ $ </span><span class="prompt__typed">whoami</span></p>
+          <h1 id="hero-heading">Dixon Marino</h1>
+          <p class="hero__tagline" data-i18n="hero.tagline">I build automations and web tools for Linktic's help desk.</p>
+          <div class="hero__actions">
+            <button class="button" id="hero-search" type="button" data-requires-js aria-haspopup="dialog" aria-controls="palette">
+              <span data-i18n="hero.search">Search the site</span> <kbd>/</kbd>
+            </button>
+            <a class="button button--ghost" href="#experience" data-i18n="hero.experience">See my experience</a>
+          </div>
+        </div>
+        <figure class="photo">
+          <div class="photo__frame">
+            <picture>
+              <source type="image/webp" srcset="assets/img/me.webp">
+              <img src="assets/img/me.jpg" width="640" height="800" loading="eager" fetchpriority="high" decoding="async"
+                alt="Portrait of Dixon Marino" data-i18n-attr="alt:hero.photo-alt">
+            </picture>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="module" id="about" data-module aria-labelledby="about-heading"
+        data-keywords="about, bio, story, me, who, studies, education, self-taught, languages, english, spanish, b2, coffee, sobre mí, biografía, historia, quién, estudios, autodidacta, idiomas, inglés, español, café"
+        data-desc="Who I am and how I got into software." data-i18n-attr="data-desc:module.about.desc">
+        <p class="module__label" aria-hidden="true"><span class="module__slashes">//</span><span data-i18n="module.about.title">About</span></p>
+        <h2 class="module__heading" id="about-heading" tabindex="-1" data-i18n="about.heading">Hi, I'm Dixon</h2>
+        <div class="module__body">
+          <p data-i18n="about.p1">I work on development and automation at Linktic. I started there as an intern, cleaning and moving data with Python.</p>
+          <p data-i18n="about.p2">I hold a technologist degree in software analysis and development. That is where I learned the software development life cycle. I also learn on my own, and I have used everything I learned at work.</p>
+          <p data-i18n="about.p3">Away from code, I listen to music, usually with a coffee nearby. I love anime, and Japan makes me curious. I like discovering new things and learning them well.</p>
+          <div class="languages">
+            <h3 class="module__subheading" data-i18n="about.languages.heading">Languages</h3>
+            <dl class="languages__list">
+              <dt data-i18n="about.languages.spanish">Spanish</dt>
+              <dd data-i18n="about.languages.spanish-level">Native</dd>
+              <dt data-i18n="about.languages.english">English</dt>
+              <dd data-i18n="about.languages.english-level">B2, still learning</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="module" id="experience" data-module aria-labelledby="experience-heading"
+        data-keywords="experience, work, job, career, timeline, linktic, balú, arl positiva, zendesk, ai agent, etl, automation, internship, help desk, experiencia, trabajo, empleo, carrera, prácticas, practicante, mesa de ayuda, automatización, agente de ia"
+        data-desc="My work at Linktic so far." data-i18n-attr="data-desc:module.experience.desc">
+        <p class="module__label" aria-hidden="true"><span class="module__slashes">//</span><span data-i18n="module.experience.title">Experience</span></p>
+        <h2 class="module__heading" id="experience-heading" tabindex="-1" data-i18n="experience.heading">Where I've worked</h2>
+        <div class="module__body">
+          <ol class="timeline">
+            <li class="timeline__item timeline__item--current">
+              <p class="timeline__date" data-i18n="experience.analyst.date">Jan 2026 to now</p>
+              <h3 class="timeline__role" data-i18n="experience.analyst.role">Help desk analyst</h3>
+              <p class="timeline__org">Linktic</p>
+
+              <h4 data-i18n="experience.today.heading">Today</h4>
+              <p data-i18n="experience.today.p1">I keep the same role, but now I work only on development and automation.</p>
+              <p data-i18n="experience.today.p2">We are evaluating an in-house CRM and an open-source one as a backup plan. Our system was built with hexagonal architecture, so it can talk to those platforms the same way it talks to Zendesk.</p>
+
+              <h4 data-i18n="experience.web.heading">The help desk web system</h4>
+              <p data-i18n="experience.web.p1">My most recent and most important work is a web system for the help desk.</p>
+              <p data-i18n="experience.web.p2">It shows analyst connectivity: status, late arrivals, time online, and other updates. It also shows productivity: tickets resolved and escalated, satisfaction, and quality.</p>
+              <p data-i18n="experience.web.p3">It has a timeline of every project, ticket reports, an AI that reviews ticket quality, and an AI bot that uses Anthropic as an external provider.</p>
+              <p data-i18n="experience.web.p4">The frontend is Angular, served from S3 through CloudFront. The backend is Spring. The app and PostgreSQL run in Docker on an EC2 instance. CI/CD runs on Azure DevOps. I still maintain these modules.</p>
+
+              <h4 data-i18n="experience.zendesk.heading">Zendesk and the AI agent</h4>
+              <p data-i18n="experience.zendesk.p1">Linktic hired me on January 13. This time the work was not about affiliations. My job was automation, configuration, and development for Linktic's whole help desk. We started with Balú and then added more projects.</p>
+              <p data-i18n="experience.zendesk.p2">Zendesk is the help desk's CRM. I learned to configure its fundamentals: webhooks, triggers, automations, basic omnichannel, staff, groups, and brands. I also automated it from external tools with the Zendesk Support API and the Sunshine Conversations API.</p>
+              <p data-i18n="experience.zendesk.p3">One goal when I joined was to launch Zendesk's AI agent for the most basic requests. I configured its instructions, its behavior, and its knowledge base. It was a basic model, so it only answered from the knowledge base. Even so, it cut a large share of the requests.</p>
+              <div class="stats">
+                <div>
+                  <p class="stats__value" data-i18n="experience.stats.total">60k</p>
+                  <p class="stats__label" data-i18n="experience.stats.total-label">requests a month, Balú alone</p>
+                </div>
+                <div>
+                  <p class="stats__value" data-i18n="experience.stats.ai">~15k</p>
+                  <p class="stats__label" data-i18n="experience.stats.ai-label">handled by the AI agent</p>
+                </div>
+              </div>
+              <p data-i18n="experience.stats.note">The rest went to analysts.</p>
+              <code class="code-line"><span class="code-line__keyword">const</span> stack <span class="code-line__punct">= [</span><span class="code-line__string" data-keyword>"Zendesk"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"Support API"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"Sunshine Conversations"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"Angular"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"Spring"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"PostgreSQL"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"Docker"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"EC2"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"S3"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"CloudFront"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"Azure DevOps"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"Anthropic"</span><span class="code-line__punct">];</span></code>
+            </li>
+            <li class="timeline__item">
+              <p class="timeline__date" data-i18n="experience.intern.date">Jul 2025 to Jan 2026</p>
+              <h3 class="timeline__role" data-i18n="experience.intern.role">Intern, affiliation automation</h3>
+              <p class="timeline__org">Linktic</p>
+              <p data-i18n="experience.intern.p1">Linktic had just released Balú, a platform for ARL Positiva, a Colombian occupational risk insurer. Some modules were not stable yet. So affiliations were often done by hand, and certificates came from an n8n automation.</p>
+              <p data-i18n="experience.intern.p2">My job was to do those affiliations. I focused on automating the step before them: moving data from the applicants' templates into one consolidated file with normalized data. Then an n8n process picked up the new records, generated PDF certificates, and emailed each applicant.</p>
+              <p data-i18n="experience.intern.p3">In short, I handled pre-affiliation by normalizing the data. It was basically an ETL, written in Python. Small problems came up along the way, and I automated those too. That helped my teammates and hundreds of people, because affiliation demand was high every day. The modules only became fully stable in January 2026.</p>
+              <code class="code-line"><span class="code-line__keyword">const</span> stack <span class="code-line__punct">= [</span><span class="code-line__string" data-keyword>"Python"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"ETL"</span><span class="code-line__punct">, </span><span class="code-line__string" data-keyword>"n8n"</span><span class="code-line__punct">];</span></code>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="module" id="stack" data-module aria-labelledby="stack-heading"
+        data-keywords="stack, tools, toolbox, skills, tech, goals, top goals, learning now, using today, herramientas, habilidades, tecnologías, metas, aprendiendo"
+        data-desc="What I use, what I'm learning, and my top goals." data-i18n-attr="data-desc:module.stack.desc">
+        <p class="module__label" aria-hidden="true"><span class="module__slashes">//</span><span data-i18n="module.stack.title">Stack</span></p>
+        <h2 class="module__heading" id="stack-heading" tabindex="-1" data-i18n="stack.heading">Tools and goals</h2>
+        <div class="module__body">
+          <p><span data-i18n="stack.intro">A snapshot of where I am right now.</span> <a href="#learning" data-i18n="stack.intro-link">See how I got here</a></p>
+          <div class="stack__group">
+            <h3 class="module__subheading" data-i18n="stack.goals">Top goals</h3>
+            <ol class="list list--ranked" id="goals-list"></ol>
+          </div>
+          <div class="stack__group">
+            <h3 class="module__subheading" data-i18n="stack.learning">Learning now</h3>
+            <ul class="list" id="learning-now-list"></ul>
+          </div>
+          <div class="stack__group">
+            <h3 class="module__subheading" data-i18n="stack.using">Using today</h3>
+            <ul class="list list--columns" id="using-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="module" id="learning" data-module aria-labelledby="learning-heading"
+        data-keywords="learning, journal, log, notes, study, growth, aprendizaje, diario, bitácora, notas, estudio"
+        data-desc="A dated journal of what I've learned." data-i18n-attr="data-desc:module.learning.desc">
+        <p class="module__label" aria-hidden="true"><span class="module__slashes">//</span><span data-i18n="module.learning.title">Learning</span></p>
+        <h2 class="module__heading" id="learning-heading" tabindex="-1" data-i18n="learning.heading">How I learn</h2>
+        <div class="module__body">
+          <p data-i18n="learning.intro">I learn by doing. When work needs something I don't know yet, I learn it on that problem. This journal keeps the dates.</p>
+          <ol class="log" id="log-list"></ol>
+        </div>
+      </section>
+
+      <section class="module" id="projects" data-module aria-labelledby="projects-heading"
+        data-keywords="projects, portfolio, code, side projects, build, proyectos, portafolio, código, construir"
+        data-desc="Where my personal projects will live." data-i18n-attr="data-desc:module.projects.desc">
+        <p class="module__label" aria-hidden="true"><span class="module__slashes">//</span><span data-i18n="module.projects.title">Projects</span></p>
+        <h2 class="module__heading" id="projects-heading" tabindex="-1" data-i18n="projects.heading">What I'm building</h2>
+        <div class="module__body">
+          <div class="cards" id="projects-list">
+            <article class="card card--empty" id="projects-empty">
+              <p class="card__status caret" data-i18n="projects.empty.status">status: open slot</p>
+              <h3 data-i18n="projects.empty.title">First personal project</h3>
+              <p data-i18n="projects.empty.body">Nothing public yet. So far I have built at work, for real users, inside company systems. My own projects will show up here with their code.</p>
+              <p><a href="https://github.com/Dixon07Marino" rel="me noopener" target="_blank" data-i18n="projects.empty.link">Follow along on GitHub</a></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="module" id="music" data-module aria-labelledby="music-heading"
+        data-keywords="music, playlists, youtube music, songs, listening, coffee, café, kissaten, brewing, música, canciones, escuchar, cafetera, tinto"
+        data-desc="My YouTube Music playlists." data-i18n-attr="data-desc:module.music.desc">
+        <p class="module__label" aria-hidden="true"><span class="module__slashes">//</span><span data-i18n="module.music.title">Music</span></p>
+        <h2 class="module__heading" id="music-heading" tabindex="-1" data-i18n="music.heading">What I listen to</h2>
+        <div class="module__body">
+          <p data-i18n="music.intro">I love just listening to music. These are my playlists on YouTube Music.</p>
+          <p class="brew">
+            <span class="brew__label" data-i18n="music.brew-label">now brewing</span>
+            <span class="brew__value" id="brew-value"></span>
+            <span class="tag tag--flag" id="brew-flag" hidden></span>
+          </p>
+          <ul class="cards cards--playlists" id="playlists-list"></ul>
+        </div>
+      </section>
+
+      <section class="module" id="japan" data-module aria-labelledby="japan-heading"
+        data-keywords="japan, anime, manga, nihon, 日本, culture, watching, favorites, japón, cultura, viendo, favoritos"
+        data-desc="A small corner for anime and Japan." data-i18n-attr="data-desc:module.japan.desc">
+        <p class="module__label" aria-hidden="true"><span class="module__slashes">//</span><span data-i18n="module.japan.title">Japan</span></p>
+        <h2 class="module__heading" id="japan-heading" tabindex="-1" data-i18n="japan.heading">Japan and anime</h2>
+        <div class="module__body">
+          <p data-i18n="japan.intro">I love anime, and Japan is a place I keep learning about. This is a small list I keep adding to.</p>
+          <div class="japan__groups" id="japan-groups"></div>
+        </div>
+        <p class="japan__mark" lang="ja" aria-hidden="true">日本とアニメ</p>
+      </section>
+
+      <section class="module" id="contact" data-module aria-labelledby="contact-heading"
+        data-keywords="contact, github, links, find me, reach, contacto, enlaces, redes, encuéntrame"
+        data-desc="Where to find me online." data-i18n-attr="data-desc:module.contact.desc">
+        <p class="module__label" aria-hidden="true"><span class="module__slashes">//</span><span data-i18n="module.contact.title">Contact</span></p>
+        <h2 class="module__heading" id="contact-heading" tabindex="-1" data-i18n="contact.heading">Find me</h2>
+        <div class="module__body">
+          <p data-i18n="contact.intro">GitHub is the best place to find me. My public code will show up there first.</p>
+          <ul class="links" id="links-list"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p><svg class="seal seal--small" aria-hidden="true"><use href="#seal"/></svg> Dixon Marino</p>
+      <p data-i18n="footer.made">Made by hand with HTML, CSS, and JavaScript.</p>
+      <p data-requires-js><span data-i18n="footer.press">Press</span> <kbd>/</kbd> <span data-i18n="footer.to-search">to search.</span></p>
+    </div>
+  </footer>
+
+  <dialog class="palette" id="palette" aria-label="Command palette" data-i18n-attr="aria-label:palette.label">
+    <div class="palette__input-row">
+      <span class="palette__prompt" aria-hidden="true">&gt;</span>
+      <input class="palette__input" id="palette-input" type="text" role="combobox" aria-expanded="true"
+        aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false"
+        placeholder="Search sections and actions" data-i18n-attr="placeholder:palette.placeholder">
+      <kbd>esc</kbd>
+    </div>
+    <ul class="palette__list" id="palette-list" role="listbox" aria-label="Results" data-i18n-attr="aria-label:palette.results"></ul>
+    <p class="palette__footer">
+      <span><kbd>↑↓</kbd> <span data-i18n="palette.hint.move">move</span></span>
+      <span><kbd>↵</kbd> <span data-i18n="palette.hint.open">open</span></span>
+      <span><kbd>⇧↵</kbd> <span data-i18n="palette.hint.copy">copy link</span></span>
+      <span><kbd>esc</kbd> <span data-i18n="palette.hint.close">close</span></span>
+    </p>
+    <p class="visually-hidden" id="palette-status" aria-live="polite"></p>
+  </dialog>
+
+  <p class="toast" id="toast" role="status"></p>
+
+  <template id="tpl-list-item">
+    <li class="list__item">
+      <p class="list__head"><span class="list__name" data-slot="name" data-keyword></span><span class="tag tag--flag" data-slot="flag" hidden></span></p>
+      <p class="list__note" data-slot="note"></p>
+    </li>
+  </template>
+
+  <template id="tpl-log-entry">
+    <li class="log__entry">
+      <time class="log__date" data-slot="date"></time>
+      <span class="tag log__tag" data-slot="tag"></span>
+      <p class="log__title"><span data-slot="title"></span> <span class="tag tag--flag" data-slot="flag" hidden></span></p>
+      <p class="log__note" data-slot="note"></p>
+    </li>
+  </template>
+
+  <template id="tpl-project">
+    <article class="card">
+      <h3 data-slot="name"></h3>
+      <p data-slot="summary"></p>
+      <p class="card__label" data-i18n="projects.card.learned">What I learned</p>
+      <p data-slot="learned"></p>
+      <code class="code-line" data-slot="stack"></code>
+      <p class="card__links">
+        <a data-slot="code" target="_blank" rel="noopener" data-i18n="projects.card.code">Code</a>
+        <a data-slot="live" target="_blank" rel="noopener" data-i18n="projects.card.live">Live</a>
+      </p>
+    </article>
+  </template>
+
+  <template id="tpl-playlist">
+    <li class="card card--playlist">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <div>
+        <p class="card__title"><a data-slot="link" target="_blank" rel="noopener"></a> <span class="tag tag--flag" data-slot="flag" hidden></span></p>
+        <p class="card__note" data-slot="note"></p>
+      </div>
+      <span class="card__trail" data-slot="trail"></span>
+    </li>
+  </template>
+
+  <template id="tpl-japan-group">
+    <div class="japan__group">
+      <h3 class="module__subheading" data-slot="title"></h3>
+      <ul class="list" data-slot="items"></ul>
+    </div>
+  </template>
+
+  <template id="tpl-link">
+    <li>
+      <a class="card card--link" target="_blank" rel="me noopener" data-slot="link">
+        <span data-slot="label"></span>
+        <span class="card__arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  </template>
+</body>
+</html>

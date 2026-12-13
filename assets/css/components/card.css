@@ -74,7 +74,7 @@
   font-size: var(--text-sm);
 }
 
-.card__soon {
+.card__trail {
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: var(--text-xs);

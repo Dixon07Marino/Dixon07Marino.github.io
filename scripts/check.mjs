@@ -98,8 +98,7 @@ function checkData(data, langs) {
   for (const [file, constants] of Object.entries(data)) {
     for (const [name, value] of Object.entries(constants)) {
       for (const [object, path] of walk(value, name)) {
-        const keys = Object.keys(object);
-        const isPair = keys.length > 0 && keys.every((key) => /^[a-z]{2}$/.test(key));
+        const isPair = Object.keys(object).some((key) => langs.includes(key));
         for (const code of isPair ? langs : []) {
           if (typeof object[code] !== "string" || !object[code]) error(`${file}: ${path} is missing a non-empty "${code}"`);
         }

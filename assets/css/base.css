@@ -10,7 +10,7 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html[data-ready] {
     scroll-behavior: smooth;
   }
 }

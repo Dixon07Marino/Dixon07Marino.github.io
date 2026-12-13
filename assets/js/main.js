@@ -63,3 +63,5 @@ initTheme();
 renderContent();
 initModules();
 initPalette({ getEntries });
+// Smooth scrolling waits for boot, so a shared link with a #hash lands on its section instead of animating past it.
+document.documentElement.dataset.ready = "";

@@ -99,8 +99,14 @@ function trackActiveModule() {
   sections().forEach((section) => observer.observe(section));
 }
 
+// The browser scrolls to the URL fragment before content.js fills the lists above it.
+function scrollToHash() {
+  document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "instant" });
+}
+
 export function initModules() {
   renderNav();
+  scrollToHash();
   trackActiveModule();
   document.addEventListener("langchange", renderNav);
 }

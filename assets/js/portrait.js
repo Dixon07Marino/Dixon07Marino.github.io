@@ -9,7 +9,7 @@ const IDLE_AFTER = 1.2;
 const MAX_STEP = 1 / 30;
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
-const fontSizeFor = (width) => Math.min(9, Math.max(6, width / 48));
+const fontSizeFor = (width) => Math.min(9, Math.max(6, width / 52));
 
 async function loadPixels() {
   const image = new Image();

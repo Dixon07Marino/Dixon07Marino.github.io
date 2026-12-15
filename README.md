@@ -35,6 +35,7 @@ A bilingual (English and Spanish) personal site with no build step and no depend
         ├── motion.js           Particle intro, spring and pointer repulsion, no DOM
         ├── portrait.js         Hero canvas: draws, sizes, themes, sleeps when settled
         ├── mascot.js           The cat: frames, colors from tokens, drawFrame(), the hero perch
+        ├── game/               The tour game: launch.js is eager, the rest loads when it opens
         ├── toast.js            showToast()
         └── data/               Content that changes often, plus i18n/en.js and es.js
 ```
@@ -73,7 +74,8 @@ Keep employer-internal details off the site. That means no internal product or c
 
 1. Copy a `section.module` block and paste it where the module belongs. Replace the old id in its five places. Write `data-keywords` in both languages, and write the content.
 2. Add the new keys to `en.js` and `es.js`: `module.<id>.title`, `module.<id>.desc`, `<id>.heading`, and one key per text element.
-3. Run `npm run check`. It names every missing piece.
+3. Optional: add a room for the tour in `assets/js/data/world.js` (see Tour game). Without one the tour shows a sign.
+4. Run `npm run check`. It names every missing piece.
 
 If the module needs a list that changes often, also add `data/<id>.js`, a `<template>` in `index.html`, and one render function in `content.js`.
 
@@ -94,6 +96,7 @@ Steps 1 and 2 cover the whole interface. Step 3 covers the content, which needs 
 - `/` opens the command palette.
 - `Ctrl+K` toggles it.
 - Arrow keys move, `Enter` opens, `Shift+Enter` copies a link to the section, `Esc` closes.
+- In the tour, `Esc` closes it and `N` walks to the next room.
 
 ## Mascot
 
@@ -106,6 +109,16 @@ After you change a frame or a `--neko-*` color, run this from the repo root. It 
 ```sh
 node scripts/make-favicon.mjs
 ```
+
+## Tour game
+
+An optional game: a cat walks down a building with one room per module, and entering a room scrolls to its section. The site works the same without it. Open it from the header, the hero button, the palette ("Play the tour") or `#play`.
+
+- `assets/js/game/launch.js` is the only eager file. It imports `session.js` the first time the game opens, so nothing loads or runs before that.
+- `assets/js/game/` holds the world, player physics, input, loop, renderer, scene, HUD and sprites. `sprites.js` draws the cat with `drawFrame()` and `readColors()` from `mascot.js`, so there is one cat and it follows the theme.
+- `assets/js/data/world.js` holds the layout, colors (CSS tokens), props and `PLACES`, which maps a module id to a prop.
+- A new module needs no game code: its room appears at the next open. To give it a prop, add a `PLACES` row in `world.js`, and a `PROPS` entry if it is new. The check errors on an unknown id, prop or color and warns for a module with no room.
+- Strings are `game.*` keys in `en.js` and `es.js`. Run `npm run check` (or `node scripts/check.mjs`) after any change.
 
 ## Check
 

@@ -4,6 +4,7 @@ import { renderContent } from "./content.js";
 import { copyLink, getActiveModule, getSectionEntries, initModules, jumpTo } from "./modules.js";
 import { initPalette } from "./palette.js";
 import { initPortrait } from "./portrait.js";
+import { initPerch } from "./mascot.js";
 import { LINKS } from "./data/contact.js";
 
 const GITHUB = LINKS.find((link) => link.id === "github");
@@ -65,6 +66,7 @@ renderContent();
 initModules();
 initPalette({ getEntries });
 initPortrait(document.getElementById("portrait"));
+initPerch(document.getElementById("perch"));
 const scenery = document.querySelector(".scenery");
 new IntersectionObserver(([entry]) => scenery.toggleAttribute("data-paused", !entry.isIntersecting)).observe(scenery);
 // Smooth scrolling waits for boot, so a shared link with a #hash lands on its section instead of animating past it.

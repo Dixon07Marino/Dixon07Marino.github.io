@@ -7,8 +7,9 @@
 .card {
   padding: var(--space-5);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xs);
   background: var(--surface);
+  box-shadow: 4px 4px 0 var(--print);
   line-height: var(--leading-snug);
   transition: border-color var(--dur-base);
 }
@@ -43,6 +44,7 @@
 .card--empty {
   border: 1px dashed var(--muted);
   background: transparent;
+  box-shadow: none;
 }
 
 .cards--playlists {
@@ -122,12 +124,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .card--playlist {
+  .card--playlist,
+  .card--link {
     transition: border-color var(--dur-base), transform var(--dur-base);
   }
 
-  .card--playlist:has(a[href]):hover {
-    transform: translateY(-2px);
+  .card--playlist:has(a[href]):hover,
+  .card--link:hover {
+    transform: translate(-2px, -2px);
   }
 
   .card--playlist:is(:hover, :has(a:focus-visible)) .bars span {

@@ -6,6 +6,8 @@
 
 html {
   scroll-padding-top: calc(var(--header-h) + var(--nav-row-h) + 1rem);
+  scrollbar-color: var(--accent) var(--bg);
+  scrollbar-width: thin;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -100,6 +102,7 @@ a {
 
 a:hover {
   color: var(--accent);
+  text-decoration-style: wavy;
 }
 
 :focus-visible {
@@ -108,8 +111,8 @@ a:hover {
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .visually-hidden {

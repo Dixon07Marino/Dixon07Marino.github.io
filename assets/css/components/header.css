@@ -20,12 +20,6 @@
   display: none;
 }
 
-.seal {
-  flex: none;
-  fill: var(--accent);
-  stroke: var(--on-accent);
-}
-
 .site-nav {
   display: flex;
   align-items: stretch;

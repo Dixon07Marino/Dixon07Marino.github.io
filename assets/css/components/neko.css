@@ -1,0 +1,27 @@
+.neko {
+  flex: none;
+  display: block;
+}
+
+.neko__o { fill: var(--neko-rim); }
+.neko__k { fill: var(--neko-kon); }
+.neko__w { fill: var(--neko-fur); }
+.neko__s { fill: var(--neko-shade); }
+.neko__p { fill: var(--neko-pink); }
+.neko__m { fill: var(--neko-scarf); }
+
+.neko__phones {
+  opacity: 0;
+  transform: translateY(-2px);
+}
+
+.brand:is(:hover, :focus-visible) .neko__phones {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .neko__phones {
+    transition: transform 180ms steps(2, jump-none), opacity 0s;
+  }
+}

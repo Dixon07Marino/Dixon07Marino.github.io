@@ -65,5 +65,7 @@ renderContent();
 initModules();
 initPalette({ getEntries });
 initPortrait(document.getElementById("portrait"));
+const scenery = document.querySelector(".scenery");
+new IntersectionObserver(([entry]) => scenery.toggleAttribute("data-paused", !entry.isIntersecting)).observe(scenery);
 // Smooth scrolling waits for boot, so a shared link with a #hash lands on its section instead of animating past it.
 document.documentElement.dataset.ready = "";

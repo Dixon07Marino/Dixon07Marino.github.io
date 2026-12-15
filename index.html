@@ -64,6 +64,7 @@
   <link rel="stylesheet" href="assets/css/components/code.css">
   <link rel="stylesheet" href="assets/css/components/header.css">
   <link rel="stylesheet" href="assets/css/components/neko.css">
+  <link rel="stylesheet" href="assets/css/components/scenery.css">
   <link rel="stylesheet" href="assets/css/components/portrait.css">
   <link rel="stylesheet" href="assets/css/components/timeline.css">
   <link rel="stylesheet" href="assets/css/components/log.css">
@@ -101,6 +102,16 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-heading">
+      <div class="scenery" aria-hidden="true">
+        <span class="scenery__stars"></span>
+        <span class="scenery__moon"></span>
+        <svg class="scenery__land" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
+          <path class="scenery__ridge scenery__ridge--far" d="M0 400L0 259C15 262 60 271 90 274C120 278 150 277 180 280C210 282 240 287 270 288C300 289 330 287 360 287C390 287 420 286 450 286C480 285 510 284 540 284C570 284 600 284 630 285C660 285 690 287 720 286C750 286 780 283 810 281C840 279 870 275 900 274C930 274 960 277 990 277C1020 277 1050 279 1080 273C1110 268 1140 259 1170 244C1200 229 1230 188 1260 183C1290 177 1320 196 1350 212C1380 227 1425 267 1440 278L1440 400Z"/>
+          <path class="scenery__ridge scenery__ridge--mid" d="M0 400L0 293C15 291 60 286 90 282C120 278 150 272 180 268C210 265 240 263 270 263C300 263 330 266 360 267C390 269 420 270 450 272C480 274 510 278 540 280C570 282 600 281 630 282C660 282 690 283 720 285C750 286 780 290 810 291C840 292 870 292 900 292C930 292 960 293 990 293C1020 292 1050 290 1080 289C1110 289 1140 288 1170 289C1200 289 1230 289 1260 290C1290 292 1320 296 1350 297C1380 299 1425 299 1440 299L1440 400Z"/>
+          <path class="scenery__ridge scenery__ridge--near" d="M0 400L0 346C15 347 60 350 90 352C120 354 150 355 180 356C210 357 240 356 270 356C300 357 330 359 360 360C390 361 420 362 450 363C480 363 510 363 540 363C570 363 600 364 630 364C660 364 690 364 720 364C750 364 780 364 810 363C840 363 870 361 900 360C930 360 960 361 990 360C1020 360 1050 359 1080 358C1110 358 1140 359 1170 358C1200 357 1230 354 1260 354C1290 353 1320 353 1350 354C1380 354 1425 356 1440 357L1440 400Z"/>
+        </svg>
+        <span class="scenery__drift"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
       <div class="container hero__inner">
         <div class="hero__text">
           <p class="prompt caret" aria-hidden="true"><span>~ $ </span><span class="prompt__typed">whoami</span></p>

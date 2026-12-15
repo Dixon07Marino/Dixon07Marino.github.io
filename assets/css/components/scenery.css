@@ -1,0 +1,148 @@
+/* Hero landscape in the aizuri-e manner: a bokashi sky, a paper moon, three ridges, mist. Paper grain covers the page. */
+.scenery {
+  --sky: #d9e5ef;
+  --moon: #f8fafc;
+  --moon-glow: rgba(255, 255, 255, 0.7);
+  --ridge-far: #d4e0ea;
+  --ridge-mid: #bfd0de;
+  --ridge-near: #a7bccd;
+  --drift: #e7b3c3;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--sky), transparent 52%);
+}
+
+:root[data-theme="dark"] .scenery {
+  --sky: #040b13;
+  --moon: #e2ebf3;
+  --moon-glow: rgba(176, 206, 236, 0.22);
+  --ridge-far: #14304a;
+  --ridge-mid: #0e2236;
+  --ridge-near: #071320;
+  --drift: #c9d77f;
+  background:
+    radial-gradient(ellipse 70% 40% at 60% 100%, rgba(40, 92, 140, 0.35), transparent 70%),
+    linear-gradient(to bottom, var(--sky), transparent 60%);
+}
+
+body::before,
+.scenery::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain);
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.scenery::before {
+  position: absolute;
+  z-index: 1;
+}
+
+.scenery::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(to top, var(--bg), transparent);
+}
+
+.scenery__land {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: max(120px, 18vw);
+}
+
+.scenery__ridge--far { fill: var(--ridge-far); }
+.scenery__ridge--mid { fill: var(--ridge-mid); }
+.scenery__ridge--near { fill: var(--ridge-near); }
+
+.scenery__moon {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--moon);
+  box-shadow: 0 0 28px 6px var(--moon-glow);
+}
+
+.scenery__stars {
+  position: absolute;
+  inset: 0 0 35%;
+  display: none;
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, #d6e5f2, transparent), radial-gradient(1px 1px at 141px 17px, #d6e5f2, transparent),
+    radial-gradient(1.5px 1.5px at 87px 113px, #e8f0f8, transparent), radial-gradient(1px 1px at 197px 79px, #b9cde0, transparent),
+    radial-gradient(1px 1px at 59px 171px, #b9cde0, transparent), radial-gradient(1.5px 1.5px at 251px 151px, #d6e5f2, transparent);
+  background-size: 263px 197px;
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+
+:root[data-theme="dark"] .scenery__stars { display: block; }
+
+.scenery__drift i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 6px;
+  height: 4px;
+  border-radius: 70% 0;
+  background: var(--drift);
+  opacity: 0;
+}
+
+:root[data-theme="dark"] .scenery__drift i { width: 3px; height: 3px; border-radius: 50%; box-shadow: 0 0 6px 2px color-mix(in srgb, var(--drift) 60%, transparent); }
+
+.scenery__drift i:nth-child(1) { --x: 8%; --y: 6%; --t: 17s; --d: -3s; }
+.scenery__drift i:nth-child(2) { --x: 22%; --y: 14%; --t: 21s; --d: -11s; }
+.scenery__drift i:nth-child(3) { --x: 37%; --y: 2%; --t: 19s; --d: -7s; }
+.scenery__drift i:nth-child(4) { --x: 51%; --y: 20%; --t: 23s; --d: -15s; }
+.scenery__drift i:nth-child(5) { --x: 64%; --y: 9%; --t: 18s; --d: -5s; }
+.scenery__drift i:nth-child(6) { --x: 76%; --y: 30%; --t: 22s; --d: -13s; }
+.scenery__drift i:nth-child(7) { --x: 88%; --y: 4%; --t: 20s; --d: -9s; }
+.scenery__drift i:nth-child(8) { --x: 94%; --y: 44%; --t: 24s; --d: -17s; }
+
+@media (min-width: 48rem) {
+  .scenery__moon {
+    top: clamp(1.5rem, 9vw, 7rem);
+    right: clamp(1rem, 7vw, 8rem);
+    width: clamp(56px, 8vw, 116px);
+    box-shadow: 0 0 70px 18px var(--moon-glow);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scenery__drift i { animation: petal var(--t) linear var(--d) infinite; }
+  :root[data-theme="dark"] .scenery__drift i { top: calc(var(--y) + 45%); animation-name: firefly; }
+  .scenery[data-paused] * { animation-play-state: paused; }
+
+  @supports (animation-timeline: scroll()) {
+    .scenery__moon,
+    .scenery__ridge { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .scenery__moon { --sink: 90px; }
+    .scenery__ridge--far { --sink: 60px; }
+    .scenery__ridge--mid { --sink: 30px; }
+  }
+}
+
+@keyframes petal {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  10%, 85% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(-90px, 340px) rotate(420deg); }
+}
+
+@keyframes firefly {
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  30% { opacity: 0.9; transform: translate(18px, -14px); }
+  60% { opacity: 0.3; transform: translate(-10px, -26px); }
+}
+
+@keyframes sink { to { transform: translateY(var(--sink, 0px)); } }

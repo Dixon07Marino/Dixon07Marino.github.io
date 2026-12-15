@@ -4,13 +4,14 @@ import { INTRO_END, advance, pose, spawn } from "./motion.js";
 const SOURCE = "assets/img/me.webp";
 const FONT_FAMILY = getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim();
 const FONT = (size) => `500 ${size}px ${FONT_FAMILY}`;
+const GLYPH = 5;
+const CELL = { x: 3, y: 4 };
 const PUSH_RADIUS = 0.2;
 const POINTER_FOLLOW = 16;
 const IDLE_AFTER = 1.2;
 const MAX_STEP = 1 / 30;
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
-const fontSizeFor = (width) => Math.min(5, Math.max(3.2, width / 95));
 
 async function loadPixels() {
   const image = new Image();
@@ -35,7 +36,7 @@ export async function initPortrait(canvas) {
   const pointer = { x: 0, y: 0, smoothX: 0, smoothY: 0, inside: false, movedAt: -Infinity };
   const spot = { x: 0, y: 0, alpha: 0 };
   let particles = [];
-  let size = { width: 0, height: 0, fontSize: 0 };
+  let size = { width: 0, height: 0 };
   let ink = "";
   let clock = reduceMotion ? INTRO_END : 0;
   let excite = 0;
@@ -53,13 +54,13 @@ export async function initPortrait(canvas) {
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    size = { width, height, fontSize: fontSizeFor(width) };
-    particles = spawn(samplePortrait(pixels, { ...size, invert: root.dataset.theme === "dark" }), width);
+    size = { width, height };
+    particles = spawn(samplePortrait(pixels, { width, height, cell: CELL, dpr, invert: root.dataset.theme === "dark" }), width);
   }
 
   function draw() {
     context.clearRect(0, 0, size.width, size.height);
-    context.font = FONT(size.fontSize);
+    context.font = FONT(GLYPH);
     context.textAlign = "center";
     context.textBaseline = "middle";
     context.fillStyle = ink;

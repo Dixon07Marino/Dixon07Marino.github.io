@@ -5,6 +5,7 @@ import { copyLink, getActiveModule, getSectionEntries, initModules, jumpTo } fro
 import { initPalette } from "./palette.js";
 import { initPortrait } from "./portrait.js";
 import { initPerch } from "./mascot.js";
+import { initGame, openGame } from "./game/launch.js";
 import { LINKS } from "./data/contact.js";
 
 const GITHUB = LINKS.find((link) => link.id === "github");
@@ -39,6 +40,11 @@ function actionEntries() {
       keywords: ["music", "playlists", "youtube", "songs", "música", "canciones"],
       run: () => jumpTo("music"),
     }),
+    action("play", {
+      desc: t("action.play.desc"),
+      keywords: ["play", "game", "tour", "cat", "neko", "jugar", "juego", "recorrido", "gato"],
+      run: openGame,
+    }),
     action("copy-link", {
       desc: t("action.copy-link.desc", { section: active?.title ?? document.title }),
       keywords: ["copy", "link", "share", "url", "copiar", "enlace", "compartir"],
@@ -69,5 +75,6 @@ initPortrait(document.getElementById("portrait"));
 initPerch(document.getElementById("perch"));
 const scenery = document.querySelector(".scenery");
 new IntersectionObserver(([entry]) => scenery.toggleAttribute("data-paused", !entry.isIntersecting)).observe(scenery);
+initGame();
 // Smooth scrolling waits for boot, so a shared link with a #hash lands on its section instead of animating past it.
 document.documentElement.dataset.ready = "";

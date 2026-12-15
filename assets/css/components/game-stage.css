@@ -1,0 +1,100 @@
+.game__stage {
+  position: relative;
+  min-height: 0;
+}
+
+.game__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.game__canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+.game__pad {
+  display: none;
+}
+
+.game__card {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  left: var(--space-4);
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-palette);
+}
+
+.game__card-stamp,
+.game__done-title {
+  color: var(--accent);
+  font-size: var(--text-xs);
+  text-transform: lowercase;
+}
+
+.game__card-title {
+  margin-block: var(--space-1) var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.game__card-desc,
+.game__done p {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.game__done {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.game__card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+@media (pointer: coarse) {
+  .game__pad {
+    display: flex;
+    position: absolute;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    left: var(--space-4);
+    gap: var(--space-3);
+    pointer-events: none;
+  }
+
+  .game__pad button {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    font-size: var(--text-lg);
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .game__pad-down {
+    margin-left: auto;
+  }
+
+  .game[data-state="reading"] .game__pad {
+    display: none;
+  }
+}

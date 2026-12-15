@@ -154,6 +154,29 @@ async function checkMascot() {
   }
 }
 
+// The tour builds one room per module, so its data must name real module ids, props and colors.
+function checkWorld(ids, world) {
+  if (!world) return error("assets/js/data/world.js does not exist");
+  for (const [id, prop] of Object.entries(world.PLACES)) {
+    if (!ids.includes(id)) error(`data/world.js: PLACES.${id} is not a module id in index.html`);
+    if (!world.PROPS[prop]) error(`data/world.js: PLACES.${id} names a missing prop "${prop}"`);
+  }
+  for (const id of ids.filter((item) => !(item in world.PLACES))) warn(`data/world.js: module "${id}" has no room, so the tour shows a sign`);
+  for (const [name, prop] of Object.entries(world.PROPS)) {
+    for (const rect of prop.rects) if (!(rect[4] in world.COLORS)) error(`data/world.js: prop "${name}" uses unknown color "${rect[4]}"`);
+  }
+  if (world.CUP && !(world.CUP.place in world.PLACES)) error(`data/world.js: CUP.place "${world.CUP.place}" is not in PLACES`);
+}
+
+// Keys passed to t() as a string literal must exist in every dictionary. Keys built at runtime are not checked.
+function checkScriptKeys(langs, dictionaries) {
+  for (const file of listFiles("assets/js", [".js"]).filter((item) => !item.includes("/data/"))) {
+    for (const [, key] of read(file).matchAll(/\bt\("([^"]+)"/g)) {
+      for (const code of langs) if (!(key in (dictionaries[code] ?? {}))) error(`${file}: t("${key}") is missing from i18n/${code}.js`);
+    }
+  }
+}
+
 function checkLogicFileSize() {
   const logicFiles = [...listFiles("assets/css", [".css"]), ...listFiles("assets/js", [".js"])].filter((file) => !file.includes("/data/"));
   for (const file of logicFiles) {
@@ -179,7 +202,9 @@ async function main() {
   const ids = checkModules(html);
   checkDictionaries(langs, dictionaries);
   checkI18nUsage(html, ids, langs, dictionaries);
+  checkScriptKeys(langs, dictionaries);
   checkData(data, langs);
+  checkWorld(ids, data["world.js"]);
   checkReferences(html);
   checkGithubLink(html, data);
   checkEmails();

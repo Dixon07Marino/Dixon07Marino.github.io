@@ -72,6 +72,8 @@
   <link rel="stylesheet" href="assets/css/components/card.css">
   <link rel="stylesheet" href="assets/css/components/palette.css">
   <link rel="stylesheet" href="assets/css/components/toast.css">
+  <link rel="stylesheet" href="assets/css/components/game.css">
+  <link rel="stylesheet" href="assets/css/components/game-stage.css">
   <link rel="stylesheet" href="assets/css/sections.css">
   <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -122,6 +124,7 @@
               <span data-i18n="hero.search">Search the site</span> <kbd>/</kbd>
             </button>
             <a class="button button--ghost" href="#about" data-i18n="hero.about">Get to know me</a>
+            <button class="button button--ghost" id="hero-play" type="button" data-requires-js aria-haspopup="dialog" aria-controls="game" data-i18n="hero.play">Play the tour</button>
           </div>
         </div>
         <figure class="portrait" data-requires-js>
@@ -292,6 +295,40 @@
       <span><kbd>esc</kbd> <span data-i18n="palette.hint.close">close</span></span>
     </p>
     <p class="visually-hidden" id="palette-status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog class="game" id="game" aria-labelledby="game-title" aria-describedby="game-help" data-state="closed">
+    <div class="game__bar">
+      <h2 class="game__title" id="game-title" data-i18n="game.title">The tour</h2>
+      <ol class="game__stamps" id="game-stamps" aria-label="Stamps" data-i18n-attr="aria-label:game.stamps"></ol>
+      <button class="button button--ghost button--small game__next" id="game-next" type="button"><span data-i18n="game.next">Next room</span> <kbd>N</kbd></button>
+      <button class="button button--ghost button--small" id="game-skip" type="button"><span data-i18n="game.skip">Skip the tour</span> <kbd>esc</kbd></button>
+    </div>
+    <div class="game__stage">
+      <canvas class="game__canvas" id="game-canvas" tabindex="0" autofocus role="application" aria-describedby="game-help game-prompt"
+        aria-label="A small building with one room per section. A cat walks through it." data-i18n-attr="aria-label:game.canvas-label"></canvas>
+      <section class="game__card" id="game-card" aria-labelledby="game-card-title" hidden>
+        <p class="game__card-stamp" id="game-card-stamp"></p>
+        <h3 class="game__card-title" id="game-card-title"></h3>
+        <p class="game__card-desc" id="game-card-desc"></p>
+        <div class="game__done" id="game-done" hidden>
+          <p class="game__done-title" data-i18n="game.done.title">Every room visited</p>
+          <p data-i18n="game.done.body">Thanks for the visit. Share the tour with a friend.</p>
+          <button class="button button--ghost button--small" id="game-share" type="button" data-i18n="game.done.share">Copy a link to the tour</button>
+        </div>
+        <p class="game__card-actions">
+          <button class="button" id="game-go" type="button" data-i18n="game.card.go">Read this section</button>
+          <button class="button button--ghost" id="game-stay" type="button" data-i18n="game.card.stay">Keep exploring</button>
+        </p>
+      </section>
+      <div class="game__pad" id="game-pad">
+        <button class="game__pad-left" type="button" tabindex="-1" data-action="left" aria-label="Walk left" data-i18n-attr="aria-label:game.pad.left">&larr;</button>
+        <button class="game__pad-right" type="button" tabindex="-1" data-action="right" aria-label="Walk right" data-i18n-attr="aria-label:game.pad.right">&rarr;</button>
+        <button class="game__pad-down" type="button" tabindex="-1" data-action="down" aria-label="Go down" data-i18n-attr="aria-label:game.pad.down">&darr;</button>
+      </div>
+    </div>
+    <p class="game__help" id="game-help"><span class="game__help-keys" data-i18n="game.help">Walk with the arrows or A and D. Jump with Space. Take the stairs with Down or Up. Open a room with Enter.</span><span class="game__help-touch" data-i18n="game.help-touch">Tap a room or the stairs to walk there. Tap anywhere else to jump.</span></p>
+    <p class="game__prompt" id="game-prompt" aria-live="polite"></p>
   </dialog>
 
   <p class="toast" id="toast" role="status"></p>

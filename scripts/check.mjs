@@ -138,6 +138,22 @@ function checkEmails() {
   for (const file of files) if (EMAIL.test(read(file))) error(`${file}: contains an email address or mailto:`);
 }
 
+async function checkMascot() {
+  const { FRAMES, PALETTE_KEYS } = await import(pathToFileURL(join(ROOT, "assets/js/data/mascot.js")));
+  const tokens = read("assets/css/tokens.css");
+  for (const name of Object.values(PALETTE_KEYS)) if (!tokens.includes(`${name}:`)) error(`mascot: ${name} is not defined in tokens.css`);
+  for (const [pose, frames] of Object.entries(FRAMES)) {
+    frames.forEach((frame, index) => {
+      const where = `mascot: ${pose}[${index}]`;
+      if (frame.length !== 24) error(`${where} has ${frame.length} rows, needs 24`);
+      frame.forEach((row, y) => {
+        if (row.length !== 24) error(`${where} row ${y} has ${row.length} pixels, needs 24`);
+        for (const key of row) if (key !== "." && !(key in PALETTE_KEYS)) error(`${where} row ${y} uses unknown key "${key}"`);
+      });
+    });
+  }
+}
+
 function checkLogicFileSize() {
   const logicFiles = [...listFiles("assets/css", [".css"]), ...listFiles("assets/js", [".js"])].filter((file) => !file.includes("/data/"));
   for (const file of logicFiles) {
@@ -167,6 +183,7 @@ async function main() {
   checkReferences(html);
   checkGithubLink(html, data);
   checkEmails();
+  await checkMascot();
   checkLogicFileSize();
 
   for (const message of errors) console.log(`error: ${message}`);

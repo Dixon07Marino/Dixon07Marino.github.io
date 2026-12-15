@@ -43,6 +43,12 @@
   --on-accent: #f5f8fa;
   --secondary: #4e641d;
   --portrait-ink: #175686;
+  --neko-rim: #142a40;
+  --neko-kon: #2c5a88;
+  --neko-fur: #fbfdff;
+  --neko-shade: #c3d2df;
+  --neko-pink: #e695ab;
+  --neko-scarf: #86a33d;
   --header-bg: rgba(236, 241, 244, 0.94);
   --backdrop: rgba(18, 26, 34, 0.32);
 
@@ -112,6 +118,12 @@
   --on-accent: #04111c;
   --secondary: #bdc97d;
   --portrait-ink: #bbd8f4;
+  --neko-rim: #030b13;
+  --neko-kon: #6893c2;
+  --neko-fur: #e8f0f6;
+  --neko-shade: #9fb5c9;
+  --neko-pink: #f0a9bc;
+  --neko-scarf: #b4c46c;
   --header-bg: rgba(9, 22, 34, 0.94);
   --backdrop: rgba(2, 8, 14, 0.6);
 

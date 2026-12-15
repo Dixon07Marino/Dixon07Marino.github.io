@@ -11,16 +11,17 @@ A bilingual (English and Spanish) personal site with no build step and no depend
 ├── package.json                Only holds the `check` script
 ├── .github/workflows/pages.yml Check, stage, deploy
 ├── scripts/check.mjs           Content and consistency check
+├── scripts/make-favicon.mjs    Favicons and the header logo, drawn from the mascot's pixels
 └── assets/
     ├── fonts/                  JetBrains Mono 2.304 subset (woff2) and its OFL.txt
-    ├── favicon/                SVG plus the two PNGs rasterized from it
+    ├── favicon/                SVG plus the two PNGs, all written by scripts/make-favicon.mjs
     ├── img/                    Portrait webp, 640 by 800, sampled into the hero canvas
     ├── css/
     │   ├── tokens.css          Font faces, every custom property, both themes
     │   ├── base.css            Reset, type, links, focus, selection, skip link, i18n pending
     │   ├── layout.css          Container, header rows, module grid and label, footer
-    │   ├── components/         One file per block: button, tag, code, header, portrait,
-    │   │                       timeline, log, list, card, palette, toast
+    │   ├── components/         One file per block: button, tag, code, header, neko, portrait,
+    │   │                       scenery, timeline, log, list, card, palette, toast
     │   └── sections.css        Per-module layout: hero, about, stack, music, japan, contact
     └── js/
         ├── main.js             Boot order and palette actions
@@ -30,9 +31,10 @@ A bilingual (English and Spanish) personal site with no build step and no depend
         ├── content.js          Renders data files into templates
         ├── palette.js          Dialog, keyboard, rendering
         ├── search.js           normalize() and rank(), pure
-        ├── sampling.js         samplePortrait(): image pixels to ink-density characters, pure
+        ├── sampling.js         samplePortrait(): image pixels to characters on a whole-pixel grid, pure
         ├── motion.js           Particle intro, spring and pointer repulsion, no DOM
         ├── portrait.js         Hero canvas: draws, sizes, themes, sleeps when settled
+        ├── mascot.js           The cat: frames, colors from tokens, drawFrame(), the hero perch
         ├── toast.js            showToast()
         └── data/               Content that changes often, plus i18n/en.js and es.js
 ```
@@ -92,6 +94,18 @@ Steps 1 and 2 cover the whole interface. Step 3 covers the content, which needs 
 - `/` opens the command palette.
 - `Ctrl+K` toggles it.
 - Arrow keys move, `Enter` opens, `Shift+Enter` copies a link to the section, `Esc` closes.
+
+## Mascot
+
+The mascot is a hachiware cat: an indigo cap split by a white V, a matcha scarf, and headphones when it sits. Its frames live in `assets/js/data/mascot.js` as 24 strings of 24 characters per frame. `.` is transparent. Every other character is a key in `PALETTE_KEYS`, which names a `--neko-*` token in `tokens.css`, so the cat follows the theme. Poses: `idle` (2 frames), `walk` (4, facing right), `jump`, `fall`, `sit` (2, headphones).
+
+`assets/js/mascot.js` re-exports the frames and adds `readColors()` and `drawFrame()`. Draw at a whole-number scale, or draw at 1x on a small canvas and scale it with `image-rendering: pixelated`.
+
+After you change a frame or a `--neko-*` color, run this from the repo root. It rewrites the three favicons and the logo between `<!-- neko:start -->` and `<!-- neko:end -->` in `index.html`. It needs only Node.
+
+```sh
+node scripts/make-favicon.mjs
+```
 
 ## Check
 

@@ -38,6 +38,8 @@ export default {
   "hero.search": "Search the site",
   "hero.about": "Get to know me",
   "hero.portrait-label": "Portrait of Dixon Marino",
+  "cat.board": "Take the cat for a flight",
+  "cat.land": "Bring the cat home",
   "module.about.title": "About me",
   "module.about.desc": "Who I am and what I like.",
   "module.experience.title": "Work",

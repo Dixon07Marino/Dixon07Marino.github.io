@@ -38,6 +38,8 @@ export default {
   "hero.search": "Buscar en el sitio",
   "hero.about": "Conóceme",
   "hero.portrait-label": "Retrato de Dixon Marino",
+  "cat.board": "Lleva al gato a volar",
+  "cat.land": "Lleva al gato a casa",
   "module.about.title": "Sobre mí",
   "module.about.desc": "Quién soy y qué me gusta.",
   "module.experience.title": "Trabajo",

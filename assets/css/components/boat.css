@@ -1,0 +1,27 @@
+.boat {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  width: 64px;
+  height: 60px;
+  image-rendering: pixelated;
+  cursor: pointer;
+  will-change: transform;
+  animation: boat-bob 2.8s ease-in-out infinite;
+  transition: opacity 0.2s;
+}
+
+.boat[data-crossing] { opacity: 0.4; }
+
+@keyframes boat-bob {
+  50% { translate: 0 -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boat { animation: none; }
+}
+
+@media print {
+  .boat { display: none; }
+}

@@ -35,7 +35,9 @@ A bilingual (English and Spanish) personal site with no build step and no depend
         ├── motion.js           Particle intro, spring and pointer repulsion, no DOM
         ├── portrait.js         Hero canvas: draws, sizes, themes, sleeps when settled
         ├── mascot.js           The cat: frames, colors from tokens, drawFrame(), the hero perch
-        ├── follower.js         The cat that follows the mouse along the bottom edge and trots on scroll
+        ├── cat.js              The cat: perch animations, boards the boat, flies, lands
+        ├── flight.js           Side-margin geometry and the smooth follow spring
+        ├── ship.js             Draws the cat inside the boat
         ├── game/               The tour game: launch.js is eager, the rest loads when it opens
         ├── toast.js            showToast()
         └── data/               Content that changes often, plus i18n/en.js and es.js
@@ -105,7 +107,7 @@ The mascot is a hachiware cat: an indigo cap split by a white V, a matcha scarf,
 
 `assets/js/mascot.js` re-exports the frames and adds `readColors()` and `drawFrame()`. Draw at a whole-number scale, or draw at 1x on a small canvas and scale it with `image-rendering: pixelated`.
 
-`assets/js/follower.js` draws the cat on a fixed canvas at the bottom edge. It eases toward the mouse with a critically damped spring, walks while it travels, trots in place while the page scrolls, and sits when it rests. It does not start under `prefers-reduced-motion`. On touch screens it only trots on scroll.
+`assets/js/cat.js` runs the cat. It sits on a perch in the hero, nods, and hops now and then. Click it and it climbs into a boat (`data/ship.js`, same palette keys as the cat) that follows the mouse smoothly. The boat only flies in the empty margins left and right of the content column (`flight.js` measures them), so it never covers text or images. Click the boat or the perch to bring the cat home. With `prefers-reduced-motion`, on touch screens, or when the margins are too narrow, the cat just hops.
 
 After you change a frame or a `--neko-*` color, run this from the repo root. It rewrites the three favicons and the logo between `<!-- neko:start -->` and `<!-- neko:end -->` in `index.html`. It needs only Node.
 

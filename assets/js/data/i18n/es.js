@@ -6,7 +6,6 @@ export default {
   "header.lang-label": "Idioma",
   "theme.to-dark": "Cambiar a modo oscuro",
   "theme.to-light": "Cambiar a modo claro",
-  "footer.made": "Hecho a mano con HTML, CSS y JavaScript.",
   "footer.press": "Presiona",
   "footer.to-search": "para buscar.",
   "flag.draft": "borrador",

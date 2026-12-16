@@ -4,13 +4,13 @@ import { INTRO_END, advance, pose, spawn } from "./motion.js";
 const SOURCE = "assets/img/me.webp";
 const FONT_FAMILY = getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim();
 const FONT = (size) => `500 ${size}px ${FONT_FAMILY}`;
-const GLYPH = 5;
-const CELL = { x: 3, y: 4 };
+const GLYPH = 7;
+const CELL = { x: 5, y: 6 };
+const DOT_FADE = 0.85;
 const PUSH_RADIUS = 0.2;
 const POINTER_FOLLOW = 16;
 const IDLE_AFTER = 1.2;
 const MAX_STEP = 1 / 30;
-
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
 
 async function loadPixels() {
@@ -66,7 +66,10 @@ export async function initPortrait(canvas) {
     context.fillStyle = ink;
     for (const particle of particles) {
       pose(particle, clock, excite, spot);
-      context.globalAlpha = spot.alpha;
+      context.globalAlpha = spot.alpha * (1 - DOT_FADE * excite);
+      context.fillRect(spot.x - particle.size / 2, spot.y - particle.size / 2, particle.size, particle.size);
+      if (excite < 0.02) continue;
+      context.globalAlpha = spot.alpha * excite;
       context.fillText(particle.char, spot.x, spot.y);
     }
     context.globalAlpha = 1;

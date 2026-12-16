@@ -50,6 +50,7 @@ export function samplePortrait(image, { width, height, cell, dpr, invert }) {
       x: left + (col + 0.5) * pitchX,
       y: top + (row + 0.5) * pitchY,
       char: RAMP[level],
+      size: 1 + Math.round((level / last) * 2),
       alpha: MIN_ALPHA + (1 - MIN_ALPHA) * value,
     });
   });

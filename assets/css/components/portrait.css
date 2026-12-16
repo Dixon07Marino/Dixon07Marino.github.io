@@ -9,6 +9,15 @@
   right: -20%;
   bottom: 0;
   width: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.perch canvas {
+  display: block;
+  width: 100%;
   image-rendering: pixelated;
 }
 
@@ -22,6 +31,10 @@
 @media (min-width: 48rem) {
   .portrait {
     width: 280px;
+  }
+
+  .perch {
+    right: -8%;
   }
 }
 

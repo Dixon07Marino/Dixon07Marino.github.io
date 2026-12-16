@@ -35,6 +35,7 @@ A bilingual (English and Spanish) personal site with no build step and no depend
         ├── motion.js           Particle intro, spring and pointer repulsion, no DOM
         ├── portrait.js         Hero canvas: draws, sizes, themes, sleeps when settled
         ├── mascot.js           The cat: frames, colors from tokens, drawFrame(), the hero perch
+        ├── follower.js         The cat that follows the mouse along the bottom edge and trots on scroll
         ├── game/               The tour game: launch.js is eager, the rest loads when it opens
         ├── toast.js            showToast()
         └── data/               Content that changes often, plus i18n/en.js and es.js
@@ -103,6 +104,8 @@ Steps 1 and 2 cover the whole interface. Step 3 covers the content, which needs 
 The mascot is a hachiware cat: an indigo cap split by a white V, a matcha scarf, and headphones when it sits. Its frames live in `assets/js/data/mascot.js` as 24 strings of 24 characters per frame. `.` is transparent. Every other character is a key in `PALETTE_KEYS`, which names a `--neko-*` token in `tokens.css`, so the cat follows the theme. Poses: `idle` (2 frames), `walk` (4, facing right), `jump`, `fall`, `sit` (2, headphones).
 
 `assets/js/mascot.js` re-exports the frames and adds `readColors()` and `drawFrame()`. Draw at a whole-number scale, or draw at 1x on a small canvas and scale it with `image-rendering: pixelated`.
+
+`assets/js/follower.js` draws the cat on a fixed canvas at the bottom edge. It eases toward the mouse with a critically damped spring, walks while it travels, trots in place while the page scrolls, and sits when it rests. It does not start under `prefers-reduced-motion`. On touch screens it only trots on scroll.
 
 After you change a frame or a `--neko-*` color, run this from the repo root. It rewrites the three favicons and the logo between `<!-- neko:start -->` and `<!-- neko:end -->` in `index.html`. It needs only Node.
 

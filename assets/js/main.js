@@ -5,6 +5,7 @@ import { copyLink, getActiveModule, getSectionEntries, initModules, jumpTo } fro
 import { initPalette } from "./palette.js";
 import { initPortrait } from "./portrait.js";
 import { initCat } from "./cat.js";
+import { initAntigravity } from "./antigravity.js";
 import { initGame, openGame } from "./game/launch.js";
 import { LINKS } from "./data/contact.js";
 
@@ -73,6 +74,7 @@ initModules();
 initPalette({ getEntries });
 initPortrait(document.getElementById("portrait"));
 initCat(document.getElementById("perch-button"));
+initAntigravity(document.getElementById("antigravity-bg"));
 const scenery = document.querySelector(".scenery");
 new IntersectionObserver(([entry]) => scenery.toggleAttribute("data-paused", !entry.isIntersecting)).observe(scenery);
 initGame();

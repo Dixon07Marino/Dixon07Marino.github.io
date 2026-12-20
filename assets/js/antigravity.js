@@ -42,17 +42,18 @@ function drawCapsule(ctx, x, y, angle, length, radius, color, alpha) {
 
 export function initAntigravity(canvas) {
   if (!canvas) return;
+  const host = canvas.parentElement;
   const root = document.documentElement;
   const ctx = canvas.getContext("2d");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   const pointer = { x: 0, y: 0, smoothX: 0, smoothY: 0, active: false, movedAt: -Infinity };
-  let particles = [], width = 0, height = 0, clock = 0, last = null, frame = 0;
+  let particles = [], width = 0, height = 0, clock = 0, last = null, frame = 0, inView = true;
 
   function resize() {
+    const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = rect.width;
+    height = rect.height;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -105,8 +106,7 @@ export function initAntigravity(canvas) {
 
       const length = p.length * (1 + p.energy * 0.85);
       const radius = p.radius * (1 + p.energy * 0.35);
-      const alpha = baseAlpha + (activeAlpha - baseAlpha) * p.energy;
-      drawCapsule(ctx, p.x, p.y, p.angle, length, radius, p.color, alpha);
+      drawCapsule(ctx, p.x, p.y, p.angle, length, radius, p.color, baseAlpha + (activeAlpha - baseAlpha) * p.energy);
     }
   }
 
@@ -116,30 +116,29 @@ export function initAntigravity(canvas) {
     last = now;
     clock += dt;
     step(dt);
-    if (!document.hidden && !reduceMotion) frame = requestAnimationFrame(tick);
+    if (inView && !document.hidden && !reduceMotion) frame = requestAnimationFrame(tick);
   }
 
-  function wake() { if (!frame && !document.hidden && !reduceMotion) frame = requestAnimationFrame(tick); }
+  function wake() { if (!frame && inView && !document.hidden && !reduceMotion) frame = requestAnimationFrame(tick); }
   function pause() { cancelAnimationFrame(frame); frame = 0; last = null; }
 
   resize();
-  if (reduceMotion) {
-    step(1 / 60);
-    return;
-  }
+  if (reduceMotion) return step(1 / 60);
 
-  window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", (event) => {
+  new ResizeObserver(() => { resize(); if (!inView) step(1 / 60); }).observe(canvas);
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; inView ? wake() : pause(); }).observe(host);
+  host.addEventListener("pointermove", (event) => {
+    const rect = canvas.getBoundingClientRect();
     if (!pointer.active) {
-      pointer.smoothX = event.clientX;
-      pointer.smoothY = event.clientY;
+      pointer.smoothX = event.clientX - rect.left;
+      pointer.smoothY = event.clientY - rect.top;
     }
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
+    pointer.x = event.clientX - rect.left;
+    pointer.y = event.clientY - rect.top;
     pointer.active = true;
     pointer.movedAt = clock;
   }, { passive: true });
-  window.addEventListener("pointerleave", () => { pointer.active = false; });
+  host.addEventListener("pointerleave", () => { pointer.active = false; });
   document.addEventListener("visibilitychange", () => (document.hidden ? pause() : wake()));
   wake();
 }
